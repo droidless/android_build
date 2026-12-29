@@ -154,8 +154,8 @@ PRODUCT_STANDALONE_SYSTEM_SERVER_JARS := \
 # Note: For modules available in Q, DO NOT add new entries here.
 PRODUCT_APEX_STANDALONE_SYSTEM_SERVER_JARS := \
     com.android.btservices:service-bluetooth \
-    com.android.devicelock:service-devicelock \
     com.android.os.statsd:service-statsd \
+    com.android.devicelock:service-devicelock \
     com.android.scheduling:service-scheduling \
     com.android.tethering:service-connectivity \
     com.android.uwb:service-uwb \

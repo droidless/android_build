@@ -271,7 +271,7 @@ $(call strip-product-vars)
 # droidless: apply the package denylist after product-var expansion. A
 # product-makefile-level $(filter-out) cannot work here because PRODUCT_PACKAGES
 # is still a list of $(INHERIT_TAG) references until this point.
-ifneq (,$(filter droidless_x86_64,$(TARGET_PRODUCT)))
+ifneq (,$(filter droidless_x86_64 droidless_cf_x86_64_phone,$(TARGET_PRODUCT)))
   _dq_packages_denylist := $(strip $(shell cat device/droidless/droidless_denylist.txt 2>/dev/null | sed 's/#.*//'))
   PRODUCT_PACKAGES := $(filter-out $(_dq_packages_denylist),$(PRODUCT_PACKAGES))
   PRODUCT_PACKAGES_DEBUG := $(filter-out $(_dq_packages_denylist),$(PRODUCT_PACKAGES_DEBUG))
