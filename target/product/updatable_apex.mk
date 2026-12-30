@@ -16,7 +16,8 @@
 
 # com.android.apex.cts.shim.v1_prebuilt overrides CtsShimPrebuilt
 # and CtsShimPrivPrebuilt since they are packaged inside the APEX.
-PRODUCT_PACKAGES += com.android.apex.cts.shim.v1_prebuilt
+# droidless: disable cts shim prebuilt apex (round 7)
+# PRODUCT_PACKAGES += com.android.apex.cts.shim.v1_prebuilt
 PRODUCT_SYSTEM_PROPERTIES := ro.apex.updatable=true
 
 # Use compressed apexes in pre-installed partitions.
