@@ -277,6 +277,22 @@ ifneq (,$(filter droidless_x86_64 droidless_cf_x86_64_phone,$(TARGET_PRODUCT)))
   PRODUCT_PACKAGES_DEBUG := $(filter-out $(_dq_packages_denylist),$(PRODUCT_PACKAGES_DEBUG))
 endif
 
+# droidless round 6: trim product/media/audio. AllAudio.mk copies 219 ogg files
+# (8.6 MB); the firmware only references three (ro.config.ringtone=
+# Ring_Synth_04.ogg, notification_sound=pixiedust.ogg, alarm_alert=
+# Alarm_Classic.ogg) plus the 24 ui/ keyclick cues. Filter here because the
+# copies are appended by inherit-product after the product makefile is parsed.
+ifneq (,$(filter droidless_x86_64 droidless_cf_x86_64_phone,$(TARGET_PRODUCT)))
+  _dq_audio_drop := \
+      $(foreach f,$(PRODUCT_COPY_FILES),\
+          $(if $(findstring /media/audio/,$(f)),\
+              $(if $(or $(findstring /media/audio/ui/,$(f)),\
+                        $(findstring Ring_Synth_04.ogg,$(f)),\
+                        $(findstring pixiedust.ogg,$(f)),\
+                        $(findstring Alarm_Classic.ogg,$(f))),,$(f))))
+  PRODUCT_COPY_FILES := $(filter-out $(_dq_audio_drop),$(PRODUCT_COPY_FILES))
+endif
+
 # Quick check
 $(check-current-product)
 
