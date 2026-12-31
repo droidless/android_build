@@ -272,7 +272,13 @@ $(call strip-product-vars)
 # product-makefile-level $(filter-out) cannot work here because PRODUCT_PACKAGES
 # is still a list of $(INHERIT_TAG) references until this point.
 ifneq (,$(filter droidless_x86_64 droidless_cf_x86_64_phone,$(TARGET_PRODUCT)))
-  _dq_packages_denylist := $(strip $(shell cat device/droidless/droidless_denylist.txt 2>/dev/null | sed 's/#.*//'))
+  _dq_lists := device/droidless/droidless_denylist.txt
+  ifeq ($(TARGET_PRODUCT),droidless_cf_x86_64_phone)
+    _dq_lists += device/droidless/etc/droidless-cf-packages.txt
+  endif
+  $(foreach f,$(_dq_lists),$(if $(wildcard $(f)),,$(error Missing package policy: $(f))))
+  $(KATI_extra_file_deps $(_dq_lists))
+  _dq_packages_denylist := $(strip $(shell sed 's/#.*//' $(_dq_lists)))
   PRODUCT_PACKAGES := $(filter-out $(_dq_packages_denylist),$(PRODUCT_PACKAGES))
   PRODUCT_PACKAGES_DEBUG := $(filter-out $(_dq_packages_denylist),$(PRODUCT_PACKAGES_DEBUG))
 endif
